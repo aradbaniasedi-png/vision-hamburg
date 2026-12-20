@@ -12,8 +12,9 @@ create table if not exists public.applications (
 
 alter table public.applications enable row level security;
 revoke all on public.applications from public, anon, authenticated;
-grant insert on public.applications to anon;
-grant select, update on public.applications to authenticated;
+grant insert (status, answers) on public.applications to anon;
+grant select on public.applications to authenticated;
+grant update (status) on public.applications to authenticated;
 
 drop policy if exists "Anonymous can submit applications" on public.applications;
 create policy "Anonymous can submit applications"
